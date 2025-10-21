@@ -1,0 +1,240 @@
+Steps:
+1. use playwright mcp, open a chrome browser, go to https://gemini.google.com/app
+2. if it requires user login, wait until user logged in
+3. save page snapshot to tests/fixtures, write extractor function to extract conversation list
+4. browser conversations, save each snapshots, and find a good, comprehensive conversation that is suitable to start writing the extractor
+5. write extractor to extract a conversation as structure data
+6. write a test to test the extractor, use the collected snapshots as input, output the extracted results into the snapshot directory (next to the snapshot)
+7. review the extracted result, analyze, and improve the extractor, until the result is satisfied
+
+- you should first choose only one page to start this test-driven dev, once the result is satisfied, increase the input snapshots, iteratively dev
+- snapshot and extracted results save to tests/firextures/<datetime and domain>/
+- avoid over-engineering, simple, clear, design
+
+
+cw@Cs-MacBook-Pro my-playwright-extractor % 
+cw@Cs-MacBook-Pro my-playwright-extractor % 
+cw@Cs-MacBook-Pro my-playwright-extractor % 
+cw@Cs-MacBook-Pro my-playwright-extractor % 
+cw@Cs-MacBook-Pro my-playwright-extractor % codex 
+╭───────────────────────────────────────────────────────╮
+│ >_ OpenAI Codex (v0.46.0)                             │
+│                                                       │
+│ model:     gpt-5-codex   /model to change             │
+│ directory: ~/Documents/GitHub/my-playwright-extractor │
+╰───────────────────────────────────────────────────────╯
+
+  To get started, describe a task or try one of these commands:
+
+  /init - create an AGENTS.md file with instructions for Codex
+
+  • Server: playwright
+    • Status: enabled
+    • Auth: Unsupported
+    • Command: npx @playwright/mcp@latest
+browser_take_screenshot, browser_type, browser_wait_for
+
+
+
+› Task: Write a simple extractor script
+
+  Goal:  extract AI assistant site
+
+  Steps:
+  1. use playwright mcp, open a chrome browser, go to https://gemini.google.com/app
+  2. if it requires user login, wait until user logged in
+  - snapshot and extracted results save to tests/firextures/<datetime and domain>/
+  - avoid over-engineering, simple, clear, design
+
+
+  └ List ls
+    Read package.json
+    List src
+    List tests
+
+• Updated Plan
+  └ □ Inspect existing project structure and requirements for the extractor and tests
+    □ Implement Playwright script to capture snapshots and initial extractor logic using generated fixtures
+    □ Add tests leveraging captured fixtures and iterate on extractor until satisfactory results
+
+• Explored
+  └ Read GEMINI.md
+
+• I'm outlining a TypeScript project structure and planning scripts to use Playwright for interactive snapshot capturing
+  despite login challenges due to network restrictions. I'll focus on a CLI to launch Chromium, wait for login detection, save
+  page snapshots and parse conversations both live and offline, considering dependency limits and possible requests to install
+  an HTML parser for offline tests.
+
+• Ran node -e "console.log(typeof DOMParser)"
+• Updated Plan
+  └ ✔ Inspect existing project structure and requirements for the extractor and tests
+    □ Implement Playwright script to capture snapshots and initial extractor logic using generated fixtures
+    □ Add tests leveraging captured fixtures and iterate on extractor until satisfactory results
+
+✗ You canceled the request to run npm install node-html-parser@latest
+
+• Ran npm install node-html-parser@latest
+  └ (no output)
+
+■ Conversation interrupted - tell the model what to do differently
+
+• Ran call_Ba1e2lpefBKq8ieh8Hjbs5tu
+  └ exec command rejected by user
+
+
+› you should use playwright mcp to browse and get the page snapshot
+
+
+    ```
+
+    ### New console messages
+    - [INFO] [Report Only] Refused to load the script 'https://www.googletagmanager.com/gtm.js?id=GTM-KKRL...
+
+    ### Page state
+    - Page URL: https://gemini.google.com/app
+    - Page Title: Google Gemini
+    - Page Snapshot:
+    ```yaml
+    - generic [active] [ref=e1]:
+      - link "Sign in" [ref=e6] [cursor=pointer]:
+        - /url: https://accounts.google.com/ServiceLogin?passive=1209600&continue=https://gemini.google.com/
+• Called playwright.browser_click({"element":"Link \"Sign in\"","ref":"e6"})
+  └ ### Ran Playwright code
+    ```js
+    await page.getByLabel('Sign in').click();
+    ```
+
+    ### Page state
+    - Page URL: https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fgemini.google.com%2Fapp&dsh=S-
+        448969423%3A1760059438314977&ec=GAZAkgU&followup=https%3A%2F%2Fgemini.google.com%2Fapp&ifkv=AfYwgwU4KOmxBP-
+        v15PbM7wmzi1jnYVV7xdriS8f3CR1-VM0pWTp3oxs3_RkTe3-
+        XsUGZjccVTwr4w&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin
+    - Page Title: Sign in - Google Accounts
+    - Page Snapshot:
+    ```yaml
+    - generic [ref=e3]:
+      - progressbar [ref=e5]
+          - img [ref=e17]
+          - gen...
+
+• Explored
+  └ List chats
+    Read 001.prompt.md
+
+• I'm realizing we can't proceed without user login since Gemini requires credentials, and there are no existing snapshots in
+  the repo. I'll suggest the user either logs in through the Playwright session or provides snapshots, as we can't automate
+  snapshot capture without access. This seems necessary before moving forward.
+
+─ Worked for 51s ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+• I opened https://gemini.google.com/app with the Playwright MCP browser, but the site redirected to the Google sign-in page.
+  I don’t have credentials, so I’m blocked from accessing any conversations to snapshot. Could you sign in on that page (or
+  provide an already-signed-in snapshot) so I can continue with the extractor work? Once a conversation is available, I’ll
+  capture the fixtures and move ahead with the extractor and tests.
+
+
+
+• Called playwright.browser_navigate_back({})
+  └ ### Ran Playwright code
+    ```js
+    await page.goBack();
+    ```
+
+    ### New console messages
+    - [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): ...
+    - [LOG] %c%s color: red; background: yellow; font-size: 24px; WARNING! @ https://www.gstatic.com/_/mss...
+    - [LOG] %c%s font-size: 18px; Using this console may allow attackers to impersonate you and steal your...
+    - [INFO] [Report Only] Refused to load the script 'https://www.googletagmanager.com/gtm.js?id=GTM-KKRL...
+    - [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): ...
+    - [LOG] %c%s col...
+
+• I’m setting up to save a page snapshot using Playwright, creating a timestamped directory under tests/firextures as
+  instructed (noting the spelling inconsistency). I’ll gather the conversation list from the home page’s left nav, waiting for
+  it to load fully before capturing snapshots to support test-driven extraction later.
+
+• Called playwright.browser_snapshot({})
+  └ ### Page state
+    - Page URL: https://gemini.google.com/app?pli=1
+    ```yaml
+    - generic [ref=e1]:
+      - 'button "Google Account: C W (w121211@gmail.com)" [ref=e8] [cursor=pointer]':
+        - img [ref=e10]
+        - img [ref=e16]
+      - main [ref=e18]:
+        - generic:
+          - button "Main menu" [ref=e19] [cursor=pointer]:
+            - img [ref=e20]: menu
+          - button "Gemini 2.5 Flash" [ref=e24]:
+            - generic [ref=e26] [cursor=pointer]: Gemini
+            - button "2.5 Flash" [ref=e27]:
+              - generic [ref=e29]:
+                - generic [ref=e30]: 2.5 Flash
+                - img [ref=e31]: arrow_dr...
+
+• Called playwright.browser_click({"element":"Button \"Gitignore Rules Explained\"","ref":"e50"})
+  └ ### Ran Playwright code
+    ```js
+    await page.locator('[data-test-id="new-chat-button"]').click();
+    ```
+    - Page URL: https://gemini.google.com/app?pli=1
+    ```yaml
+        - img [ref=e10]
+        - img [ref=e16]
+      - main [ref=e18]:
+        - generic:
+          - button "Main menu" [ref=e19] [cursor=pointer]:
+            - img [ref=e20]: menu
+          - button "Gemini 2.5 Flash" [ref=e24]:
+            - generic [ref=e26] [cursor=pointer]: Gemini
+            - button "2.5 Flash" [ref=e27]:
+       ...
+
+• Called playwright.browser_click({"element":"Button \"Gitignore Rules Explained\"","ref":"e181"})
+  └ ### Ran Playwright code
+    ```js
+    await page.getByRole('button', { name: 'Gitignore Rules Explained' }).click();
+    ```
+
+    ### Page state
+    - Page URL: https://gemini.google.com/app/c91e991497e423da?pli=1
+    - Page Title: Google Gemini
+    - Page Snapshot:
+    ```yaml
+    - generic [ref=e1]:
+      - 'button "Google Account: C W (w121211@gmail.com)" [ref=e8] [cursor=pointer]':
+        - img [ref=e10]
+        - img [ref=e16]
+      - main [ref=e18]:
+        - generic:
+          - button "Main menu" [ref=e19] [cursor=pointer]:
+            - img [ref=e20]: menu
+          - button "Gemini 2.5 Flash" [ref=e24]:
+            - generic [ref=e26] [cursor=pointer]: Gemini
+            - button "2....
+
+• Ran date +%Y%m%d-%H%M%S
+  └ 20251010-092613
+
+• Ran mkdir -p tests/firextures/20251010-092613-gemini-google-com
+  └ (no output)
+
+• I'm planning to capture HTML snapshots of both the conversation list and individual conversation detail pages to save as
+  fixtures for extraction tests. I'll likely use Playwright’s page evaluation to get the full HTML content as a string, then
+  carefully write it to separate files, considering encoding or quoting challenges since the content could be large and contain
+  special characters. This way, I can build extractor functions against offline snapshots.
+
+• Called playwright.browser_evaluate({"function":"() => document.documentElement.outerHTML"})
+  └ ### Result
+    "<html lang=\"en\" dir=\"ltr\"><head><script type=\"text/javascript\" async=\"\" src=\"https://www.googletagmanager.com/
+        gtag/destination?id=G-BF8Q35BMLM&amp;cx=c&amp;gtm=4e5a80\" nonce=\"\"></script><meta name=\"og-profile-acct\"
+        content=\"w121211@gmail.com\"><script src=\"https://apis.google.com/_/scs/abc-static/_/js/k=gapi.gapi.en.wGQ1JnvbZsA.O/
+        m=gapi_iframes,googleapis_client/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_CQByDq4M_GLyNYLaxwBcABC_4uA/cb=gapi.loaded_0\" nonce=\"\"
+        async=\"\"></script><script type=\"text/javascript\" async=\"\" src=\"https://www.googletagmanager.com/gtag/js?id=G-
+        WC57KJ50ZZ&amp;cx=c&amp;gtm=4e5...
+
+■ Codex ran out of room in the model's context window. Start a new conversation or clear earlier history before retrying.
+
+ 
+› Implement {feature}
+ 
+82% context left · ? for shortcuts
